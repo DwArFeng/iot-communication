@@ -251,8 +251,11 @@ public class TcpClientBasic implements ICommunicable {
         try {
             Socket availableSocket = this.getAvailableSocket();
             SocketUtils.write(availableSocket, data, offset, length, maxLength);
-        } catch (IOException e) {
+        } catch (Exception e) {
             this.socketError.set(true);
+            if (e instanceof SocketRuntimeException) {
+                throw (SocketRuntimeException) e;
+            }
             throw new SocketRuntimeException(e);
         }
     }
@@ -360,8 +363,11 @@ public class TcpClientBasic implements ICommunicable {
         try {
             Socket availableSocket = this.getAvailableSocket();
             return SocketUtils.read(availableSocket, data, offset, length, maxLength, timeout, waitForMore);
-        } catch (IOException e) {
+        } catch (Exception e) {
             this.socketError.set(true);
+            if (e instanceof SocketRuntimeException) {
+                throw (SocketRuntimeException) e;
+            }
             throw new SocketRuntimeException(e);
         }
     }
